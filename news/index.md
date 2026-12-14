@@ -2,7 +2,12 @@
 
 ## Version (development version)
 
-- …
+### New Features
+
+- [`listenv()`](https://listenv.futureverse.org/reference/listenv.md)
+  now sets attribute `package = "listenv"` on the `class` attribute of
+  the returned object, following the same convention as S4 classes
+  (`methods::packageSlot(class(x))`).
 
 ## Version 1.1.0
 
