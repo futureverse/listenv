@@ -1,4 +1,4 @@
-# future.batchtools (0.22.0)
+# future.batchtools (0.32.0)
 
 * GitHub: <https://github.com/futureverse/future.batchtools>
 * Email: <mailto:henrikb@braju.com>
@@ -14,7 +14,7 @@ Run `revdepcheck::revdep_details(, "future.batchtools")` for more info
        ‘.future-set-during-startup’
      ```
 
-# signeR (2.14.0)
+# signeR (2.16.0)
 
 * GitHub: <https://github.com/TojalLab/signeR>
 * Email: <mailto:renan.valieris@accamargo.org.br>
