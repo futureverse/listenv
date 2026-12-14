@@ -28,7 +28,7 @@ listenv <- function(...) {
 
   assign(".listenv_var_count", nargs, envir = env, inherits = FALSE)
 
-  class(env) <- c("listenv", class(env))
+  class(env) <- structure(c("listenv", class(env)), package = "listenv")
 
   env
 }

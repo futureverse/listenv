@@ -1,6 +1,10 @@
 # Version (development version)
 
- * ...
+## New Features
+
+ * `listenv()` now sets attribute `package = "listenv"` on the `class`
+   attribute of the returned object, following the same convention as
+   S4 classes (`methods::packageSlot(class(x))`).
 
 
 # Version 1.1.0 [2026-10-04]
