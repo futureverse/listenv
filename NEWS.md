@@ -129,7 +129,7 @@
    as `list(NULL)` instead of `NULL`, causing `as.list(as.listenv(x))`
    to not be identical to `x`.
 
- * `as.list(x, all.names = FALSE)` on an unnamed list enviroment `x`
+ * `as.list(x, all.names = FALSE)` on an unnamed list environment `x`
    would return an empty list instead of all elements.
 
  * `x[, i] <- NULL` on a list environment matrix `x` with partial
