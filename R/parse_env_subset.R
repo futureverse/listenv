@@ -169,6 +169,7 @@ parse_env_subset <- function(expr, envir = parent.frame(), substitute = TRUE, is
     envir <- res$envir
     stop_if_not(is.environment(envir))
 
+    dim <- NULL
     if (inherits(envir, "listenv")) {
       names <- names(envir)
       map <- mapping(envir)
