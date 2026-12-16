@@ -77,6 +77,10 @@
 <code><a href="../reference/listenv.html">listenv()</a></code> now sets attribute <code>package = "listenv"</code> on the <code>class</code> attribute of the returned object, following the same convention as S4 classes (<code>methods::packageSlot(class(x))</code>).</li>
 </ul></div>
 <div class="section level3">
+<h3 id="documentation-development-version">Documentation<a class="anchor" aria-label="anchor" href="#documentation-development-version"></a></h3>
+<ul><li>Document that list environments are not copied on assignment and how to make a copy.</li>
+</ul></div>
+<div class="section level3">
 <h3 id="bug-fixes-development-version">Bug Fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
 <ul><li>
 <code><a href="../reference/parse_env_subset.html">parse_env_subset()</a></code> gave an uninformative <code>invalid first argument</code> error when subsetting a regular environment with a zero-length character vector, e.g. <code>e[character(0)]</code>, because a variable was looked up in the wrong scope. It now gives the intended <code>Invalid subset</code> error.</li>

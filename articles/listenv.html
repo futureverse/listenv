@@ -568,26 +568,49 @@ inherit from environments, this also goes for them, e.g.</p>
 <span id="cb29-4"><a href="#cb29-4" tabindex="-1"></a>[<span class="dv">1</span>] <span class="dv">0</span></span>
 <span id="cb29-5"><a href="#cb29-5" tabindex="-1"></a><span class="sc">&gt;</span> y<span class="sc">$</span>a</span>
 <span id="cb29-6"><a href="#cb29-6" tabindex="-1"></a>[<span class="dv">1</span>] <span class="dv">0</span></span></code></pre></div>
+<p>The same applies to element names, the length, and removal of
+elements, e.g.</p>
+<div class="sourceCode" id="cb30"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" tabindex="-1"></a><span class="sc">&gt;</span> x <span class="ot">&lt;-</span> <span class="fu">listenv</span>(<span class="at">a =</span> <span class="dv">1</span>, <span class="at">b =</span> <span class="dv">2</span>)</span>
+<span id="cb30-2"><a href="#cb30-2" tabindex="-1"></a><span class="sc">&gt;</span> y <span class="ot">&lt;-</span> x</span>
+<span id="cb30-3"><a href="#cb30-3" tabindex="-1"></a><span class="sc">&gt;</span> <span class="fu">names</span>(y) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"c"</span>, <span class="st">"d"</span>)</span>
+<span id="cb30-4"><a href="#cb30-4" tabindex="-1"></a><span class="sc">&gt;</span> y<span class="sc">$</span>d <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
+<span id="cb30-5"><a href="#cb30-5" tabindex="-1"></a><span class="sc">&gt;</span> <span class="fu">names</span>(x)</span>
+<span id="cb30-6"><a href="#cb30-6" tabindex="-1"></a>[<span class="dv">1</span>] <span class="st">"c"</span></span>
+<span id="cb30-7"><a href="#cb30-7" tabindex="-1"></a><span class="sc">&gt;</span> <span class="fu">length</span>(x)</span>
+<span id="cb30-8"><a href="#cb30-8" tabindex="-1"></a>[<span class="dv">1</span>] <span class="dv">1</span></span></code></pre></div>
 <p>What is also important to understand is that it is not just the
 <em>content</em> of an environment that is mutable but also its
 <em>attributes</em>. For example,</p>
-<div class="sourceCode" id="cb30"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" tabindex="-1"></a><span class="sc">&gt;</span> x <span class="ot">&lt;-</span> <span class="fu">listenv</span>(<span class="at">a =</span> <span class="dv">1</span>)</span>
-<span id="cb30-2"><a href="#cb30-2" tabindex="-1"></a><span class="sc">&gt;</span> y <span class="ot">&lt;-</span> x</span>
-<span id="cb30-3"><a href="#cb30-3" tabindex="-1"></a><span class="sc">&gt;</span> <span class="fu">attr</span>(y, <span class="st">"foo"</span>) <span class="ot">&lt;-</span> <span class="st">"Hello!"</span></span>
-<span id="cb30-4"><a href="#cb30-4" tabindex="-1"></a><span class="sc">&gt;</span> <span class="fu">attr</span>(x, <span class="st">"foo"</span>)</span>
-<span id="cb30-5"><a href="#cb30-5" tabindex="-1"></a>[<span class="dv">1</span>] <span class="st">"Hello!"</span></span></code></pre></div>
+<div class="sourceCode" id="cb31"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" tabindex="-1"></a><span class="sc">&gt;</span> x <span class="ot">&lt;-</span> <span class="fu">listenv</span>(<span class="at">a =</span> <span class="dv">1</span>)</span>
+<span id="cb31-2"><a href="#cb31-2" tabindex="-1"></a><span class="sc">&gt;</span> y <span class="ot">&lt;-</span> x</span>
+<span id="cb31-3"><a href="#cb31-3" tabindex="-1"></a><span class="sc">&gt;</span> <span class="fu">attr</span>(y, <span class="st">"foo"</span>) <span class="ot">&lt;-</span> <span class="st">"Hello!"</span></span>
+<span id="cb31-4"><a href="#cb31-4" tabindex="-1"></a><span class="sc">&gt;</span> <span class="fu">attr</span>(x, <span class="st">"foo"</span>)</span>
+<span id="cb31-5"><a href="#cb31-5" tabindex="-1"></a>[<span class="dv">1</span>] <span class="st">"Hello!"</span></span></code></pre></div>
 <p>More importantly, since dimensions and their names are also
 attributes, this also means they are mutable. For example,</p>
-<div class="sourceCode" id="cb31"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" tabindex="-1"></a><span class="sc">&gt;</span> x <span class="ot">&lt;-</span> <span class="fu">as.listenv</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>)</span>
-<span id="cb31-2"><a href="#cb31-2" tabindex="-1"></a><span class="sc">&gt;</span> <span class="fu">dim</span>(x) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">3</span>)</span>
-<span id="cb31-3"><a href="#cb31-3" tabindex="-1"></a><span class="sc">&gt;</span> x</span>
-<span id="cb31-4"><a href="#cb31-4" tabindex="-1"></a>A ‘listenv’ matrix with <span class="dv">6</span> <span class="fu">elements</span> (unnamed) arranged <span class="cf">in</span> <span class="dv">2</span>x3 unnamed rows and columns.</span>
-<span id="cb31-5"><a href="#cb31-5" tabindex="-1"></a><span class="sc">&gt;</span> y <span class="ot">&lt;-</span> x</span>
-<span id="cb31-6"><a href="#cb31-6" tabindex="-1"></a><span class="sc">&gt;</span> <span class="fu">dim</span>(y) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">2</span>)</span>
-<span id="cb31-7"><a href="#cb31-7" tabindex="-1"></a><span class="sc">&gt;</span> x</span>
-<span id="cb31-8"><a href="#cb31-8" tabindex="-1"></a>A ‘listenv’ matrix with <span class="dv">6</span> <span class="fu">elements</span> (unnamed) arranged <span class="cf">in</span> <span class="dv">3</span>x2 unnamed rows and columns.</span></code></pre></div>
+<div class="sourceCode" id="cb32"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" tabindex="-1"></a><span class="sc">&gt;</span> x <span class="ot">&lt;-</span> <span class="fu">as.listenv</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>)</span>
+<span id="cb32-2"><a href="#cb32-2" tabindex="-1"></a><span class="sc">&gt;</span> <span class="fu">dim</span>(x) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">3</span>)</span>
+<span id="cb32-3"><a href="#cb32-3" tabindex="-1"></a><span class="sc">&gt;</span> x</span>
+<span id="cb32-4"><a href="#cb32-4" tabindex="-1"></a>A ‘listenv’ matrix with <span class="dv">6</span> <span class="fu">elements</span> (unnamed) arranged <span class="cf">in</span> <span class="dv">2</span>x3 unnamed rows and columns.</span>
+<span id="cb32-5"><a href="#cb32-5" tabindex="-1"></a><span class="sc">&gt;</span> y <span class="ot">&lt;-</span> x</span>
+<span id="cb32-6"><a href="#cb32-6" tabindex="-1"></a><span class="sc">&gt;</span> <span class="fu">dim</span>(y) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">2</span>)</span>
+<span id="cb32-7"><a href="#cb32-7" tabindex="-1"></a><span class="sc">&gt;</span> x</span>
+<span id="cb32-8"><a href="#cb32-8" tabindex="-1"></a>A ‘listenv’ matrix with <span class="dv">6</span> <span class="fu">elements</span> (unnamed) arranged <span class="cf">in</span> <span class="dv">3</span>x2 unnamed rows and columns.</span></code></pre></div>
+<p>To get a copy that can be changed without affecting the original,
+use:</p>
+<div class="sourceCode" id="cb33"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" tabindex="-1"></a><span class="sc">&gt;</span> x <span class="ot">&lt;-</span> <span class="fu">listenv</span>(<span class="at">a =</span> <span class="dv">1</span>)</span>
+<span id="cb33-2"><a href="#cb33-2" tabindex="-1"></a><span class="sc">&gt;</span> y <span class="ot">&lt;-</span> <span class="fu">as.listenv</span>(<span class="fu">as.list</span>(x))</span>
+<span id="cb33-3"><a href="#cb33-3" tabindex="-1"></a><span class="sc">&gt;</span> y<span class="sc">$</span>a <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb33-4"><a href="#cb33-4" tabindex="-1"></a><span class="sc">&gt;</span> x<span class="sc">$</span>a</span>
+<span id="cb33-5"><a href="#cb33-5" tabindex="-1"></a>[<span class="dv">1</span>] <span class="dv">1</span></span>
+<span id="cb33-6"><a href="#cb33-6" tabindex="-1"></a><span class="sc">&gt;</span> y<span class="sc">$</span>a</span>
+<span id="cb33-7"><a href="#cb33-7" tabindex="-1"></a>[<span class="dv">1</span>] <span class="dv">0</span></span></code></pre></div>
+<p>This is a <em>shallow</em> copy; nested list environments and other
+environments are still shared. Note that <code>as.listenv(x)</code>
+returns <code>x</code> itself when <code>x</code> is already a list
+environment.</p>
 <hr>
-<p>Copyright Henrik Bengtsson, 2015-2018</p>
+<p>Copyright Henrik Bengtsson, 2015-2026</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

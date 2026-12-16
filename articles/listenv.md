@@ -444,6 +444,20 @@ environments, this also goes for them, e.g.
 [1] 0
 ```
 
+The same applies to element names, the length, and removal of elements,
+e.g.
+
+``` r
+> x <- listenv(a = 1, b = 2)
+> y <- x
+> names(y) <- c("c", "d")
+> y$d <- NULL
+> names(x)
+[1] "c"
+> length(x)
+[1] 1
+```
+
 What is also important to understand is that it is not just the
 *content* of an environment that is mutable but also its *attributes*.
 For example,
@@ -470,6 +484,22 @@ A ‘listenv’ matrix with 6 elements (unnamed) arranged in 2x3 unnamed rows an
 A ‘listenv’ matrix with 6 elements (unnamed) arranged in 3x2 unnamed rows and columns.
 ```
 
+To get a copy that can be changed without affecting the original, use:
+
+``` r
+> x <- listenv(a = 1)
+> y <- as.listenv(as.list(x))
+> y$a <- 0
+> x$a
+[1] 1
+> y$a
+[1] 0
+```
+
+This is a *shallow* copy; nested list environments and other
+environments are still shared. Note that `as.listenv(x)` returns `x`
+itself when `x` is already a list environment.
+
 ------------------------------------------------------------------------
 
-Copyright Henrik Bengtsson, 2015-2018
+Copyright Henrik Bengtsson, 2015-2026

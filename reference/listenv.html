@@ -94,6 +94,18 @@ list environment.</p></dd>
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>An environment of class <code>listenv</code>.</p>
     </div>
+    <div class="section level2">
+    <h2 id="reference-semantics">Reference semantics<a class="anchor" aria-label="anchor" href="#reference-semantics"></a></h2>
+
+
+<p>A list environment is an environment, so assigning it to another
+variable, or passing it to a function, does not copy it. Changes to
+its elements, names, length, or dimensions are seen by all references.
+To get a copy that can be changed independently, use
+<code>y &lt;- as.listenv(as.list(x))</code>. This is a shallow copy; nested list
+environments and other environments are still shared. Note that
+<code>as.listenv(x)</code> returns <code>x</code> itself when <code>x</code> is already a list environment.</p>
+    </div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
