@@ -6,6 +6,11 @@
    attribute of the returned object, following the same convention as
    S4 classes (`methods::packageSlot(class(x))`).
 
+## Documentation
+
+ * Document that list environments are not copied on assignment and
+   how to make a copy.
+
 ## Bug Fixes
 
  * `parse_env_subset()` gave an uninformative `invalid first argument`

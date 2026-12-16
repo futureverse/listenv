@@ -29,6 +29,7 @@ _List environments_ are environments that have list-like properties.  They are i
 | Compatible* with `assign()`, `delayedAssign()`, `get()` and `exists()`       |              yes  |        |         yes  |
 
 For example,
+
 ```r
 x <- listenv(a = 1, b = 2, c = "hello")
 x
@@ -80,25 +81,32 @@ all.equal(z, x)
 
 ## Creating list environments
 List environments are created similarly to lists but also similarly to environments.  To create an empty list environment, use
+
 ```r
 x <- listenv()
 x
 #> A ‘listenv’ vector with 0 elements (unnamed).
 ```
+
 This can later be populated using named assignments,
+
 ```r
 x$a <- 1
 x
 #> A ‘listenv’ vector with 1 element (‘a’).
 ```
+
 comparable to how both lists and environments work.  Similarly to lists, they can also be populated using indices, e.g.
+
 ```r
 x[[2]] <- 2
 x$c <- 3
 x
 #> A ‘listenv’ vector with 3 elements (‘a’, ‘’, ‘c’).
 ```
+
 Just as for lists, a list environment is expanded with `NULL` elements whenever a new element is added that is beyond the current length plus one, e.g.
+
 ```r
 x[[5]] <- 5
 x
@@ -108,6 +116,7 @@ x[[4]]
 ```
 
 As with lists, the above list environment can also be created from the start, e.g.
+
 ```r
 x <- listenv(a = 1, 3, c = 4, NULL, 5)
 x
@@ -117,6 +126,7 @@ x
 
 As for lists, the length of a list environment can at any time be increased or decreased by assigning it a new length.
 If decreased, elements are dropped, e.g.
+
 ```r
 x
 #> A ‘listenv’ vector with 5 elements (‘a’, ‘’, ‘c’, ‘’, ‘’).
@@ -128,7 +138,9 @@ x[[1]]
 x[[2]]
 #> [1] 3
 ```
+
 If increased, new elements are populated with unnamed elements of `NULL`, e.g.
+
 ```r
 length(x) <- 4
 x
@@ -140,15 +152,18 @@ x[[4]]
 ```
 
 To allocate an "empty" list environment (with all `NULL`:s) of a given length, do
+
 ```r
 x <- listenv()
 length(x) <- 4
 x
 #> A ‘listenv’ vector with 4 elements (unnamed).
 ```
+
 _Note_: Unfortunately, it is _not_ possible to use `x <- vector("listenv", length = 4)`; that construct is only supported for the basic data types.
 
 Elements can be dropped by assigning `NULL`, e.g. to drop the first and third element of a list environment, do:
+
 ```r
 x[c(1, 3)] <- NULL
 x
@@ -160,6 +175,7 @@ x
 
 ### Iterating over elements by names
 Analogously to lists and plain environments, it is possible to iterate over elements of list environments by the element names.  For example,
+
 ```r
 x <- listenv(a = 1, b = 2, c = 3)
 for (name in names(x)) {
@@ -172,6 +188,7 @@ for (name in names(x)) {
 
 ### Iterating over elements by indices
 Analogously to lists, but contrary to plain environments, it is also possible to iterate over elements by their indices.  For example,
+
 ```r
 x <- listenv(a = 1, b = 2, c = 3)
 for (ii in seq_along(x)) {
@@ -188,6 +205,7 @@ for (ii in seq_along(x)) {
 ### Coercing to lists and vectors
 
 Coercing a list environment to a list:
+
 ```r
 x <- listenv(a = 2, b = 3, c = "hello")
 x
@@ -201,6 +219,7 @@ str(y)
 ```
 
 Coercing a list to a list environment:
+
 ```r
 z <- as.listenv(y)
 z
@@ -212,6 +231,7 @@ all.equal(z, x)
 ```
 
 Unlisting:
+
 ```r
 unlist(x)
 #>       a       b       c 
@@ -227,6 +247,7 @@ unlist(x[1:2], use.names = FALSE)
 ## Multi-dimensional list environments
 
 Analogously to lists, and contrary to plain environments, list environments can have dimensions with corresponding names.  For example,
+
 ```r
 x <- as.listenv(1:6)
 dim(x) <- c(2, 3)
@@ -234,14 +255,18 @@ dimnames(x) <- list(c("a", "b"), c("A", "B", "C"))
 x
 #> A ‘listenv’ matrix with 6 elements (unnamed) arranged in 2x3 rows (‘a’, ‘b’) and columns (‘A’, ‘B’, ‘C’).
 ```
+
 An easy way to quickly get an overview is to coerce to a list, e.g.
+
 ```r
 as.list(x)
 #>   A B C
 #> a 1 3 5
 #> b 2 4 6
 ```
+
 Individual elements of a list environment can be accessed using standard subsetting syntax, e.g.
+
 ```r
 x[["a", "B"]]
 #> [1] 3
@@ -250,7 +275,9 @@ x[[1, 2]]
 x[[1, "B"]]
 #> [1] 3
 ```
+
 We can assign individual elements similarly, e.g.
+
 ```r
 x[["b", "B"]] <- -x[["b", "B"]]
 as.list(x)
@@ -258,7 +285,9 @@ as.list(x)
 #> a 1 3  5
 #> b 2 -4 6
 ```
+
 We can also assign multiple elements through dimensional subsetting, e.g.
+
 ```r
 x[2, -1] <- 98:99
 as.list(x)
@@ -278,6 +307,7 @@ as.list(x)
 ```
 
 Concurrently with dimensional names it is possible to have names of the individual elements just as for list environments without dimensions.  For example,
+
 ```r
 names(x) <- letters[seq_along(x)]
 x
@@ -298,7 +328,9 @@ as.list(x)
 #> attr(,"names")
 #> [1] "a" "b" "c" "d" "e" "f"
 ```
+
 Contrary to lists, element names are preserved also with multi-dimensional subsetting, e.g.
+
 ```r
 x[1, 2]
 #> A ‘listenv’ vector with 1 element (‘c’).
@@ -316,15 +348,18 @@ x["b", -2, drop = FALSE]
 
 
 Note, whenever dimensions are set using `dim(x) <- dims` both the dimensional names and the element names are removed, e.g.
+
 ```r
 dim(x) <- NULL
 names(x)
 #> NULL
 ```
+
 This behavior is by design, cf. `help("dim", package="base")`.
 
 
 To allocate an "empty" list environment array (with all `NULL`:s) of a given dimension, do
+
 ```r
 x <- listenv()
 dim(x) <- c(2, 3)
@@ -332,7 +367,9 @@ dimnames(x) <- list(c("a", "b"), c("A", "B", "C"))
 x
 #> A ‘listenv’ matrix with 6 elements (unnamed) arranged in 2x3 rows (‘a’, ‘b’) and columns (‘A’, ‘B’, ‘C’).
 ```
+
 Rows and columns can be dropped by assigning `NULL`, e.g. to drop the first and third column of a list-environment matrix, do:
+
 ```r
 x[, c(1, 3)] <- NULL
 x
@@ -344,13 +381,16 @@ x
 
 ## Important about environments
 List environments are as their name suggests _environments_.  Whenever working with environments in R, it is important to understand that _environments are mutable_ whereas all other of the basic data types in R are immutable.  For example, consider the following function that assigns zero to element `a` of object `x`:
+
 ```r
 setA <- function(x) {
     x$a <- 0
     x
 }
 ```
+
 If we pass a regular list to this function,
+
 ```r
 x <- list(a = 1)
 y <- setA(x)
@@ -359,7 +399,9 @@ x$a
 y$a
 #> [1] 0
 ```
+
 we see that `x` is unaffected by the assignment.  This is because _lists are immutable_ in R.  However, if we pass an environment instead,
+
 ```r
 x <- new.env()
 x$a <- 1
@@ -369,7 +411,9 @@ x$a
 y$a
 #> [1] 0
 ```
+
 we find that `x` was affected by the assignment.  This is because _environments are mutable_ in R.  Since list environments inherit from environments, this also goes for them, e.g.
+
 ```r
 x <- listenv(a = 1)
 y <- setA(x)
@@ -379,7 +423,21 @@ y$a
 #> [1] 0
 ```
 
+The same applies to element names, the length, and removal of elements, e.g.
+
+```r
+x <- listenv(a = 1, b = 2)
+y <- x
+names(y) <- c("c", "d")
+y$d <- NULL
+names(x)
+#> [1] "c"
+length(x)
+#> [1] 1
+```
+
 What is also important to understand is that it is not just the _content_ of an environment that is mutable but also its _attributes_.  For example,
+
 ```r
 x <- listenv(a = 1)
 y <- x
@@ -387,7 +445,9 @@ attr(y, "foo") <- "Hello!"
 attr(x, "foo")
 #> [1] "Hello!"
 ```
+
 More importantly, since dimensions and their names are also attributes, this also means they are mutable.  For example,
+
 ```r
 x <- as.listenv(1:6)
 dim(x) <- c(2, 3)
@@ -399,12 +459,27 @@ x
 #> A ‘listenv’ matrix with 6 elements (unnamed) arranged in 3x2 unnamed rows and columns.
 ```
 
+To get a copy that can be changed without affecting the original, use:
+
+```r
+x <- listenv(a = 1)
+y <- as.listenv(as.list(x))
+y$a <- 0
+x$a
+#> [1] 1
+y$a
+#> [1] 0
+```
+
+This is a _shallow_ copy; nested list environments and other environments are still shared. Note that `as.listenv(x)` returns `x` itself when `x` is already a list environment.
+
 
 [listenv]: https://cran.r-project.org/package=listenv
 
 
 ## Installation
 R package listenv is available on [CRAN](https://cran.r-project.org/package=listenv) and can be installed in R as:
+
 ```r
 install.packages("listenv")
 ```
