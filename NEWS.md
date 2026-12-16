@@ -13,6 +13,10 @@
 
 ## Bug Fixes
 
+ * `aperm()` for list environments gave an error if argument `perm` was
+   not specified. It now reverses the order of the dimensions, as
+   `base::aperm()` does.
+
  * `parse_env_subset()` gave an uninformative `invalid first argument`
    error when subsetting a regular environment with a zero-length
    character vector, e.g. `e[character(0)]`, because a variable was

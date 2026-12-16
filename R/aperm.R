@@ -2,7 +2,8 @@
 #'
 #' @param a,x (listenv) The list environment to be transposed
 #'
-#' @param perm (integer vector) An index vector of length `dim(a)`
+#' @param perm (integer vector) An index vector of length `length(dim(a))`.
+#' If `NULL` (default), the order of the dimensions is reversed.
 #'
 #' @param \ldots Additional arguments passed to [base::aperm()].
 #'
@@ -25,12 +26,15 @@
 #'
 #' @aliases t.listenv
 #' @export
-aperm.listenv <- function(a, perm, ...) {
+aperm.listenv <- function(a, perm = NULL, ...) {
   dim <- dim(a)
   if (is.null(dim)) {
     stop("Argument 'a' must be a matrix or an array")
   }
   ndim <- length(dim)
+
+  ## Reverse the order of the dimensions by default, as base::aperm() does
+  if (is.null(perm)) perm <- rev(seq_len(ndim))
 
   if (length(perm) != ndim) {
     stopf("Length of argument 'perm' does not match the dimension of 'a': %s != %s", length(perm), ndim)

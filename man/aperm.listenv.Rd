@@ -5,14 +5,15 @@
 \alias{t.listenv}
 \title{Transpose a 'listenv' array by permuting its dimensions}
 \usage{
-\method{aperm}{listenv}(a, perm, ...)
+\method{aperm}{listenv}(a, perm = NULL, ...)
 
 \method{t}{listenv}(x)
 }
 \arguments{
 \item{a, x}{(listenv) The list environment to be transposed}
 
-\item{perm}{(integer vector) An index vector of length \code{dim(a)}}
+\item{perm}{(integer vector) An index vector of length \code{length(dim(a))}.
+If \code{NULL} (default), the order of the dimensions is reversed.}
 
 \item{\ldots}{Additional arguments passed to \code{\link[base:aperm]{base::aperm()}}.}
 }

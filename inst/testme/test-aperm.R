@@ -49,6 +49,24 @@ for (ndim in 0:5) {
 message("*** aperm() and t() ... DONE")
 
 
+message("*** aperm() without 'perm' ...")
+
+## As in base R, the dimensions are reversed by default
+for (dim in list(3L, c(2L, 3L), c(2L, 3L, 4L))) {
+  X_truth <- array(seq_len(prod(dim)), dim = dim)
+  X <- as.listenv(seq_len(prod(dim)))
+  dim(X) <- dim
+  y_truth <- aperm(X_truth)
+  y <- aperm(X)
+  stopifnot(
+    identical(dim(y), dim(y_truth)),
+    identical(unlist(as.list(y)), as.vector(y_truth))
+  )
+}
+
+message("*** aperm() without 'perm' ... DONE")
+
+
 message("*** aperm() and t() - exceptions ...")
 
 ## aperm on non-array
