@@ -16,6 +16,11 @@
 
 ### Bug Fixes
 
+- [`aperm()`](https://rdrr.io/r/base/aperm.html) for list environments
+  gave an error if argument `perm` was not specified. It now reverses
+  the order of the dimensions, as
+  [`base::aperm()`](https://rdrr.io/r/base/aperm.html) does.
+
 - [`parse_env_subset()`](https://listenv.futureverse.org/reference/parse_env_subset.md)
   gave an uninformative `invalid first argument` error when subsetting a
   regular environment with a zero-length character vector,

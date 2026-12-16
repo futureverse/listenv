@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">listenv</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0-9004</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0-9005</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -82,8 +82,8 @@
 </ul></div>
 <div class="section level3">
 <h3 id="bug-fixes-development-version">Bug Fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
-<ul><li>
-<code><a href="../reference/parse_env_subset.html">parse_env_subset()</a></code> gave an uninformative <code>invalid first argument</code> error when subsetting a regular environment with a zero-length character vector, e.g. <code>e[character(0)]</code>, because a variable was looked up in the wrong scope. It now gives the intended <code>Invalid subset</code> error.</li>
+<ul><li><p><code><a href="https://rdrr.io/r/base/aperm.html" class="external-link">aperm()</a></code> for list environments gave an error if argument <code>perm</code> was not specified. It now reverses the order of the dimensions, as <code><a href="https://rdrr.io/r/base/aperm.html" class="external-link">base::aperm()</a></code> does.</p></li>
+<li><p><code><a href="../reference/parse_env_subset.html">parse_env_subset()</a></code> gave an uninformative <code>invalid first argument</code> error when subsetting a regular environment with a zero-length character vector, e.g. <code>e[character(0)]</code>, because a variable was looked up in the wrong scope. It now gives the intended <code>Invalid subset</code> error.</p></li>
 </ul></div>
 </div>
     <div class="section level2">

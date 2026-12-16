@@ -6,7 +6,7 @@ Transpose a 'listenv' array by permuting its dimensions
 
 ``` r
 # S3 method for class 'listenv'
-aperm(a, perm, ...)
+aperm(a, perm = NULL, ...)
 
 # S3 method for class 'listenv'
 t(x)
@@ -20,7 +20,8 @@ t(x)
 
 - perm:
 
-  (integer vector) An index vector of length `dim(a)`
+  (integer vector) An index vector of length `length(dim(a))`. If `NULL`
+  (default), the order of the dimensions is reversed.
 
 - ...:
 
