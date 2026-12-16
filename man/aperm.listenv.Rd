@@ -36,12 +36,13 @@ x <- as.listenv(1:6)
 dim(x) <- c(2, 3)
 dimnames(x) <- list(letters[1:2], LETTERS[1:3])
 print(x)
+print(as.list(x))
 
 x <- t(x)
-print(x)
+print(as.list(x))
 
-x <- aperm(x, perm = 2:1)
-print(x)
+x <- aperm(x)  ## reverses the dimensions
+print(dim(x))  ## 2 3
 
 }
 \seealso{
