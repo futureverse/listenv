@@ -9,6 +9,14 @@
   the returned object, following the same convention as S4 classes
   (`methods::packageSlot(class(x))`).
 
+### Bug Fixes
+
+- [`parse_env_subset()`](https://listenv.futureverse.org/reference/parse_env_subset.md)
+  gave an uninformative `invalid first argument` error when subsetting a
+  regular environment with a zero-length character vector,
+  e.g. `e[character(0)]`, because a variable was looked up in the wrong
+  scope. It now gives the intended `Invalid subset` error.
+
 ## Version 1.1.0
 
 CRAN release: 2026-10-04
