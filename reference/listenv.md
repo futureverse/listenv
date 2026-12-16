@@ -30,7 +30,8 @@ get a copy that can be changed independently, use
 `y <- as.listenv(as.list(x))`. This is a shallow copy; nested list
 environments and other environments are still shared. Note that
 `as.listenv(x)` returns `x` itself when `x` is already a list
-environment.
+environment. Making such a copy evaluates any pending delayed
+assignments, e.g. it waits for unresolved `%<-%` futures.
 
 ## Examples
 
@@ -50,4 +51,19 @@ str(y)
 #>  $ b: int [1:4] 5 6 7 8
 
 z <- as.listenv(y)
+print(z)
+#> A ‘listenv’ vector with 4 elements (‘c’, ‘A’, ‘d’, ‘b’).
+
+## A list environment is not copied on assignment
+x <- listenv(a = 1)
+y <- x
+y$a <- 2
+print(x$a)  ## 2
+#> [1] 2
+
+## Make a copy that can be changed independently
+z <- as.listenv(as.list(x))
+z$a <- 3
+print(x$a)  ## still 2
+#> [1] 2
 ```
