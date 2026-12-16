@@ -9,6 +9,12 @@
 #'
 #' @return Returns a list environment with permuted dimensions
 #'
+#' @section Modifies the argument:
+#' Contrary to [base::aperm()] and [base::t()], these functions currently
+#' change the list environment passed to them, in addition to returning it.
+#' This may change in a future release. To keep the original, transpose a
+#' copy, cf. Section 'Reference semantics' in [listenv()].
+#'
 #' @seealso
 #' These functions work like [base::aperm()] and [base::t()].
 #'

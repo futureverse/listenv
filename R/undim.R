@@ -12,6 +12,9 @@
 #' However, other attributes such as names attributes are preserved,
 #' which is not the case if one does `dim(x) <- NULL`.
 #'
+#' For a list environment, the dimensions are currently removed from `x`
+#' itself, not from a copy. This may change in a future release.
+#'
 #' @export
 #' @aliases undim.default
 #' @aliases undim.listenv

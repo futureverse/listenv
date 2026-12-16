@@ -28,6 +28,8 @@ To get a copy that can be changed independently, use
 \code{y <- as.listenv(as.list(x))}. This is a shallow copy; nested list
 environments and other environments are still shared. Note that
 \code{as.listenv(x)} returns \code{x} itself when \code{x} is already a list environment.
+Making such a copy evaluates any pending delayed assignments, e.g. it
+waits for unresolved \verb{\%<-\%} futures.
 }
 
 \examples{

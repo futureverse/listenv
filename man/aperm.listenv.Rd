@@ -23,6 +23,14 @@ Returns a list environment with permuted dimensions
 \description{
 Transpose a 'listenv' array by permuting its dimensions
 }
+\section{Modifies the argument}{
+
+Contrary to \code{\link[base:aperm]{base::aperm()}} and \code{\link[base:t]{base::t()}}, these functions currently
+change the list environment passed to them, in addition to returning it.
+This may change in a future release. To keep the original, transpose a
+copy, cf. Section 'Reference semantics' in \code{\link[=listenv]{listenv()}}.
+}
+
 \examples{
 x <- as.listenv(1:6)
 dim(x) <- c(2, 3)

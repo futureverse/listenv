@@ -13,6 +13,8 @@
 #' `y <- as.listenv(as.list(x))`. This is a shallow copy; nested list
 #' environments and other environments are still shared. Note that
 #' `as.listenv(x)` returns `x` itself when `x` is already a list environment.
+#' Making such a copy evaluates any pending delayed assignments, e.g. it
+#' waits for unresolved `%<-%` futures.
 #'
 #' @example incl/listenv.R
 #'
