@@ -10,7 +10,7 @@
 |collate  |en_US.UTF-8                                                            |
 |ctype    |en_US.UTF-8                                                            |
 |tz       |America/Los_Angeles                                                    |
-|date     |2026-12-13                                                             |
+|date     |2026-12-16                                                             |
 |pandoc   |3.14 @ /wynton/home/cbi/shared/software/CBI/pandoc-3.14/bin/pandoc     |
 |quarto   |1.11.9 @ /wynton/home/cbi/shared/software/CBI/quarto-1.11.9/bin/quarto |
 
@@ -18,7 +18,7 @@
 
 |package |old   |new        |Δ  |
 |:-------|:-----|:----------|:--|
-|listenv |1.1.0 |1.1.0-9002 |*  |
+|listenv |1.1.0 |1.1.0-9007 |*  |
 
 # Revdeps
 
