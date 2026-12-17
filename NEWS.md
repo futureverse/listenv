@@ -1,4 +1,4 @@
-# Version (development version)
+# Version 1.2.0 [2026-12-16]
 
 ## New Features
 
