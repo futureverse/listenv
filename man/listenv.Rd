@@ -19,6 +19,19 @@ An environment of class \code{listenv}.
 \description{
 Create a list environment
 }
+\section{Reference semantics}{
+
+A list environment is an environment, so assigning it to another
+variable, or passing it to a function, does not copy it. Changes to
+its elements, names, length, or dimensions are seen by all references.
+To get a copy that can be changed independently, use
+\code{y <- as.listenv(as.list(x))}. This is a shallow copy; nested list
+environments and other environments are still shared. Note that
+\code{as.listenv(x)} returns \code{x} itself when \code{x} is already a list environment.
+Making such a copy evaluates any pending delayed assignments, e.g. it
+waits for unresolved \verb{\%<-\%} futures.
+}
+
 \examples{
 x <- listenv(c = 2, a = 3, d = "hello")
 print(names(x))
@@ -29,4 +42,16 @@ y <- as.list(x)
 str(y)
 
 z <- as.listenv(y)
+print(z)
+
+## A list environment is not copied on assignment
+x <- listenv(a = 1)
+y <- x
+y$a <- 2
+print(x$a)  ## 2
+
+## Make a copy that can be changed independently
+z <- as.listenv(as.list(x))
+z$a <- 3
+print(x$a)  ## still 2
 }

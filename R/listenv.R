@@ -5,6 +5,17 @@
 #'
 #' @return An environment of class `listenv`.
 #'
+#' @section Reference semantics:
+#' A list environment is an environment, so assigning it to another
+#' variable, or passing it to a function, does not copy it. Changes to
+#' its elements, names, length, or dimensions are seen by all references.
+#' To get a copy that can be changed independently, use
+#' `y <- as.listenv(as.list(x))`. This is a shallow copy; nested list
+#' environments and other environments are still shared. Note that
+#' `as.listenv(x)` returns `x` itself when `x` is already a list environment.
+#' Making such a copy evaluates any pending delayed assignments, e.g. it
+#' waits for unresolved `%<-%` futures.
+#'
 #' @example incl/listenv.R
 #'
 #' @aliases as.listenv
@@ -28,7 +39,7 @@ listenv <- function(...) {
 
   assign(".listenv_var_count", nargs, envir = env, inherits = FALSE)
 
-  class(env) <- c("listenv", class(env))
+  class(env) <- structure(c("listenv", class(env)), package = "listenv")
 
   env
 }

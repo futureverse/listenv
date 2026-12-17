@@ -5,14 +5,15 @@
 \alias{t.listenv}
 \title{Transpose a 'listenv' array by permuting its dimensions}
 \usage{
-\method{aperm}{listenv}(a, perm, ...)
+\method{aperm}{listenv}(a, perm = NULL, ...)
 
 \method{t}{listenv}(x)
 }
 \arguments{
 \item{a, x}{(listenv) The list environment to be transposed}
 
-\item{perm}{(integer vector) An index vector of length \code{dim(a)}}
+\item{perm}{(integer vector) An index vector of length \code{length(dim(a))}.
+If \code{NULL} (default), the order of the dimensions is reversed.}
 
 \item{\ldots}{Additional arguments passed to \code{\link[base:aperm]{base::aperm()}}.}
 }
@@ -22,17 +23,26 @@ Returns a list environment with permuted dimensions
 \description{
 Transpose a 'listenv' array by permuting its dimensions
 }
+\section{Modifies the argument}{
+
+Contrary to \code{\link[base:aperm]{base::aperm()}} and \code{\link[base:t]{base::t()}}, these functions currently
+change the list environment passed to them, in addition to returning it.
+This may change in a future release. To keep the original, transpose a
+copy, cf. Section 'Reference semantics' in \code{\link[=listenv]{listenv()}}.
+}
+
 \examples{
 x <- as.listenv(1:6)
 dim(x) <- c(2, 3)
 dimnames(x) <- list(letters[1:2], LETTERS[1:3])
 print(x)
+print(as.list(x))
 
 x <- t(x)
-print(x)
+print(as.list(x))
 
-x <- aperm(x, perm = 2:1)
-print(x)
+x <- aperm(x)  ## reverses the dimensions
+print(dim(x))  ## 2 3
 
 }
 \seealso{

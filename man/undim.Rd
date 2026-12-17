@@ -24,5 +24,8 @@ This function does \code{attr(x, "dim") <- NULL}, which automatically also does
 \code{attr(x, "dimnames") <- NULL}.
 However, other attributes such as names attributes are preserved,
 which is not the case if one does \code{dim(x) <- NULL}.
+
+For a list environment, the dimensions are currently removed from \code{x}
+itself, not from a copy. This may change in a future release.
 }
 \keyword{internal}

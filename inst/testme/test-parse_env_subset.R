@@ -544,6 +544,20 @@ for (expr in exprs) {
 }
 rm(list = "a")
 
+message("*** parse_env_subset() - zero-length subset of a regular environment ...")
+
+e <- new.env()
+expr <- quote(e[character(0)])
+res <- tryCatch(parse_env_subset(expr, substitute = FALSE), error = identity)
+stopifnot(
+  inherits(res, "error"),
+  grepl("Invalid subset", conditionMessage(res), fixed = TRUE),
+  is.null(conditionCall(res))
+)
+rm(list = c("e", "expr", "res"))
+
+message("*** parse_env_subset() - zero-length subset of a regular environment ... DONE")
+
 message("*** parse_env_subset() - exceptions ... DONE")
 
 

@@ -1,3 +1,29 @@
+# Version 1.2.0 [2026-12-16]
+
+## New Features
+
+ * `listenv()` now sets attribute `package = "listenv"` on the `class`
+   attribute of the returned object, following the same convention as
+   S4 classes (`methods::packageSlot(class(x))`).
+
+## Documentation
+
+ * Document that list environments are not copied on assignment and
+   how to make a copy.
+
+## Bug Fixes
+
+ * `aperm()` for list environments gave an error if argument `perm` was
+   not specified. It now reverses the order of the dimensions, as
+   `base::aperm()` does.
+
+ * `parse_env_subset()` gave an uninformative `invalid first argument`
+   error when subsetting a regular environment with a zero-length
+   character vector, e.g. `e[character(0)]`, because a variable was
+   looked up in the wrong scope. It now gives the intended `Invalid
+   subset` error.
+
+
 # Version 1.1.0 [2026-10-04]
 
 ## Significant Changes
@@ -103,7 +129,7 @@
    as `list(NULL)` instead of `NULL`, causing `as.list(as.listenv(x))`
    to not be identical to `x`.
 
- * `as.list(x, all.names = FALSE)` on an unnamed list enviroment `x`
+ * `as.list(x, all.names = FALSE)` on an unnamed list environment `x`
    would return an empty list instead of all elements.
 
  * `x[, i] <- NULL` on a list environment matrix `x` with partial

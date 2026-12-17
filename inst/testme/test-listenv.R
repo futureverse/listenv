@@ -12,6 +12,8 @@ with_r_330 <- function(expr) {
 ## - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 x <- listenv()
 print(x)
+stopifnot(inherits(x, "listenv"))
+stopifnot(identical(attr(class(x), "package", exact = TRUE), "listenv"))
 stopifnot(length(x) == 0)
 stopifnot(is.null(names(x)))
 with_r_330({
